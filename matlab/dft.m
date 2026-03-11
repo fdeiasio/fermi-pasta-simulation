@@ -1,6 +1,6 @@
 function Q = dft(q, m)
     %q:     Posizione nello spazio canonico
-    %m:     Numero di modalità nel dominio delle frequenze
+    %k:     Numero di modalità nel dominio delle frequenze
     N = length(q);
 
     for k = 1:m

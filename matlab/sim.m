@@ -20,7 +20,9 @@ function sim(q_i, p_i, h, alpha, k, m, mehtod)
     %Simulation Loop
     while 1
         %Integratore numerico
-        [q, p] = mehtod(q, p, h, func);
+        for i = 1:100
+            [q, p] = mehtod(q, p, h, func);
+        end
         
         %Aggiorno i valori
         t = t + 1;

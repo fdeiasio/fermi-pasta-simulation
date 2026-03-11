@@ -7,6 +7,7 @@ function energy_sim(q_i, p_i, h, alpha, k, mehtod)
     %method:Metodo di Integrazione
 
     n = length(q_i);
+    m = 3;
 
     %Condizioni iniziali
     q = q_i;
@@ -19,15 +20,16 @@ function energy_sim(q_i, p_i, h, alpha, k, mehtod)
     %Simulation Loop
     while 1
         %Integratore numerico
-        [q, p] = mehtod(q, p, h, func);
-
+        for i = 1:100
+            [q, p] = mehtod(q, p, h, func);
+        end
         
         %Aggiorno i valori dell'energia
         t = t + 1;
         Q = dft(q, m);
         P = dft(p, m);
         
-        for k = 1:3
+        for k = 1:m
             E(k) = abs(P(k))^2 + 4*sin(pi*k / (2*n + 2))^2 * abs(Q(k))^2;
             E(k) = 1/2 * E(k);
         end

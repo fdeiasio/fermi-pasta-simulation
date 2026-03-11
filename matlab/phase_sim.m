@@ -18,12 +18,14 @@ function phase_sim(q_i, p_i, h, alpha, k, mehtod)
     %Simulation Loop
     while 1
         %Integratore numerico
-        [q, p] = mehtod(q, p, h, func);
+        for i = 1:100
+            [q, p] = mehtod(q, p, h, func);
+        end
         
         %Plot dello spazio delle fasi in 3 dimensioni
         subplot(3, 4, [1, 2, 3, 5, 6, 7, 9, 10, 11])
         for i = 1:n
-            plot3(p(i), i, q(i), 'o', 'MarkerSize', 0.8, 'Color', [1, i/n, 1-i/n])
+            plot3(p(i), i, q(i), 'o', 'MarkerSize', 4, 'Color', [1, i/n, 1-i/n])
         end
         title("Spazio delle fasi")
         xlabel("Momentum");
@@ -36,7 +38,7 @@ function phase_sim(q_i, p_i, h, alpha, k, mehtod)
         %Plot di una slice
         subplot(3, 4, 8)
         i = floor(n/2);
-        plot(p(i), q(i), 'o', 'MarkerSize', 0.8, 'Color', [1, i/n, 1-i/n])
+        plot(p(i), q(i), 'o', 'MarkerSize', 2, 'Color', [1, i/n, 1-i/n])
         title("Q2")
         ylabel("Position");
         xlabel("Momentum");
@@ -44,10 +46,11 @@ function phase_sim(q_i, p_i, h, alpha, k, mehtod)
         grid on;
         axis([-0.25 0.25 -1 1]);
 
+
         %Plot di una slice
         subplot(3, 4, 4)
         i = floor(n/4);
-        plot(p(i), q(i), 'o', 'MarkerSize', 0.8, 'Color', [1, i/n, 1-i/n])
+        plot(p(i), q(i), 'o', 'MarkerSize', 2, 'Color', [1, i/n, 1-i/n])
         title("Q1")
         ylabel("Position");
         xlabel("Momentum");
@@ -58,7 +61,7 @@ function phase_sim(q_i, p_i, h, alpha, k, mehtod)
         %Plot di una slice
         subplot(3, 4, 12)
         i = floor(n*3/4);
-        plot(p(i), q(i), 'o', 'MarkerSize', 0.8, 'Color', [1, i/n, 1-i/n])
+        plot(p(i), q(i), 'o', 'MarkerSize', 2, 'Color', [1, i/n, 1-i/n])
         title("Q3")
         ylabel("Position");
         xlabel("Momentum");
